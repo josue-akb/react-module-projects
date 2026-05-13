@@ -1,16 +1,128 @@
-# React + Vite
+# Projet Blog
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Mini blog avec espace membre développé avec **React**, **Vite**, **React Router**, **Node.js** et **Express**.
 
-Currently, two official plugins are available:
+## Description
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+`projet-blog` est une application web multi-pages permettant à un utilisateur de s’inscrire, se connecter, consulter des articles, créer ses propres articles, les modifier et les supprimer.
 
-## React Compiler
+Certaines pages sont protégées : seuls les utilisateurs connectés peuvent créer un article, modifier leurs articles ou accéder à la page “Mes articles”.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Fonctionnalités
 
-## Expanding the ESLint configuration
+- Inscription avec email et mot de passe.
+- Connexion avec génération d’un token JWT.
+- Stockage du token dans le `localStorage`.
+- Déconnexion.
+- Redirection vers `/login` si un utilisateur non connecté tente d’accéder à une page protégée.
+- Liste publique de tous les articles sur la page d’accueil.
+- Page de détail pour chaque article.
+- Création d’article réservée aux utilisateurs connectés.
+- Modification et suppression d’un article uniquement par son auteur.
+- Barre de navigation dynamique selon l’état de connexion.
+- Page 404 pour les routes inexistantes.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Structure du projet
+
+```txt
+projet-blog/
+├── backend/
+│   ├── server.js
+│   └── package.json
+├── src/
+│   ├── components/
+│   │   ├── ArticleCard.jsx
+│   │   ├── ArticleForm.jsx
+│   │   ├── Navbar.jsx
+│   │   └── ProtectedRoute.jsx
+│   ├── context/
+│   │   └── AuthContext.jsx
+│   ├── lib/
+│   │   └── api.js
+│   ├── pages/
+│   │   ├── ArticleDetail.jsx
+│   │   ├── CreateArticle.jsx
+│   │   ├── EditArticle.jsx
+│   │   ├── Home.jsx
+│   │   ├── Login.jsx
+│   │   ├── MyArticles.jsx
+│   │   ├── NotFound.jsx
+│   │   └── Register.jsx
+│   ├── App.jsx
+│   ├── App.css
+│   └── main.jsx
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+## Backend
+
+Le backend Express utilise les routes suivantes :
+
+```txt
+POST   /register      Inscription
+POST   /login         Connexion
+GET    /articles      Récupérer tous les articles
+GET    /articles/:id  Récupérer un article
+POST   /articles      Créer un article
+PUT    /articles/:id  Modifier un article
+DELETE /articles/:id  Supprimer un article
+```
+
+Les routes de création, modification et suppression sont protégées par un token JWT.
+
+## Installation
+
+Installer les dépendances du frontend :
+
+```bash
+npm install
+```
+
+Installer les dépendances du backend :
+
+```bash
+cd backend
+npm install
+```
+
+## Lancement
+
+Lancer le backend :
+
+```bash
+cd backend
+node server.js
+```
+
+Le serveur démarre sur :
+
+```txt
+http://localhost:3002
+```
+
+Lancer le frontend dans un autre terminal :
+
+```bash
+npm run dev
+```
+
+L’application démarre généralement sur :
+
+```txt
+http://localhost:5173
+```
+
+## Technologies utilisées
+
+- React
+- Vite
+- React Router
+- JavaScript
+- CSS
+- Node.js
+- Express
+- JWT
+- bcryptjs
+- CORS
